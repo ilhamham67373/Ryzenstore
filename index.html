@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SryzenStore - Minecraft Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-purple: #9d4edd;
+            --dark-purple: #1a022d;
+            --mc-green: #55ff55; /* Warna khas Minecraft */
+            --light-gray: #f8f9fa;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-gray);
+            color: #333;
+        }
+
+        /* --- NAVBAR & HAMBURGER --- */
+        .navbar {
+            position: fixed;
+            top: 20px; right: 20px; z-index: 2000;
+        }
+
+        .menu-toggle {
+            background: var(--primary-purple);
+            width: 55px; height: 55px;
+            border-radius: 15px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .menu-toggle i { font-size: 26px; color: white; }
+
+        .nav-menu {
+            position: fixed; top: 0; right: -100%;
+            width: 300px; height: 100vh;
+            background: rgba(13, 1, 24, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 100px 40px;
+            transition: 0.4s ease-in-out;
+            z-index: 1999;
+        }
+
+        .nav-menu.active { right: 0; }
+
+        .nav-menu ul { list-style: none; padding: 0; }
+        .nav-menu ul li { margin-bottom: 30px; }
+        .nav-menu ul li a {
+            color: white; text-decoration: none; font-size: 1.3rem;
+            display: flex; align-items: center; gap: 20px; transition: 0.3s;
+        }
+        .nav-menu ul li a:hover { color: var(--primary-purple); transform: translateX(10px); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(13, 1, 24, 0.7), rgba(13, 1, 24, 0.7)), 
+                        url('https://images.unsplash.com/photo-1627398242454-45a1465c2479?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+            height: 500px; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center; color: white;
+        }
+
+        .main-logo img {
+            width: 150px; border: 3px solid var(--primary-purple);
+            border-radius: 50%; padding: 10px; margin-bottom: 20px;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .store-name { font-family: 'Orbitron', sans-serif; font-size: 3.5rem; margin: 0; }
+
+        /* --- TENTANG STORE --- */
+        #tentang {
+            padding: 80px 20px; text-align: center; max-width: 800px; margin: 0 auto;
+        }
+
+        #tentang h2 { color: var(--dark-purple); font-family: 'Orbitron', sans-serif; }
+        .divider { width: 60px; height: 4px; background: var(--primary-purple); margin: 15px auto; }
+
+        /* --- PRODUK SECTION --- */
+        #produk { background: #eef1f4; padding: 80px 20px; }
+        .grid-store {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px; max-width: 1200px; margin: 0 auto;
+        }
+
+        .card {
+            background: linear-gradient(180deg, #2a0944 0%, #0d0118 100%);
+            border-radius: 25px; padding: 40px 20px; text-align: center; color: white;
+            transition: 0.3s; border: 1px solid rgba(157, 78, 221, 0.1);
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--primary-purple); }
+        .card i { font-size: 50px; color: var(--mc-green); margin-bottom: 20px; }
+
+        .btn-buy {
+            background: var(--primary-purple); color: white; padding: 12px 35px;
+            border-radius: 50px; border: none; font-weight: bold; cursor: pointer;
+        }
+
+        /* --- CONTACT SECTION --- */
+        #contact { padding: 80px 20px; text-align: center; background: white; }
+        .contact-icons { display: flex; justify-content: center; gap: 30px; margin-top: 30px; }
+        .contact-icons a { 
+            font-size: 2.5rem; color: var(--dark-purple); transition: 0.3s; 
+        }
+        .contact-icons a:hover { color: var(--primary-purple); transform: scale(1.2); }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none; position: fixed; z-index: 3000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85); backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background: var(--dark-purple); margin: 10% auto; padding: 30px;
+            width: 90%; max-width: 400px; border-radius: 20px; color: white;
+            border: 1px solid var(--primary-purple);
+        }
+        input, select, textarea {
+            width: 100%; padding: 12px; margin: 10px 0;
+            border-radius: 10px; border: 1px solid #333; background: #000; color: white; font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars" id="menuIcon"></i>
+        </div>
+    </nav>
+
+    <div class="nav-menu" id="sideMenu">
+        <ul>
+            <li><a href="#" onclick="toggleMenu()"><i class="fas fa-home"></i> Beranda</a></li>
+            <li><a href="#tentang" onclick="toggleMenu()"><i class="fas fa-info-circle"></i> Tentang</a></li>
+            <li><a href="#produk" onclick="toggleMenu()"><i class="fas fa-box-open"></i> Jasa Produk</a></li>
+            <li><a href="#contact" onclick="toggleMenu()"><i class="fas fa-headset"></i> Contact</a></li>
+            <li><a href="https://syenstorerate.vercel.app/" onclick="toggleMenu()"><i class="fas fa-star"></i>Rating & Testimoni</a></li>
+        </ul>
+    </div>
+
+    <section class="hero">
+        <div class="main-logo">
+            <img src="https://cdn.discordapp.com/attachments/1387760508236464319/1455911540934049864/872527e9b53bc3b479b9787731bb5cab.jpg?ex=695672c8&is=69552148&hm=d33e26f510667153de6faa7f8496d5d942dde5467927a366738851618750cd13&" alt="Minecraft Dragon">
+        </div>
+        <h1 class="store-name">SyzenStore</h1>
+    </section>
+
+    <section id="tentang">
+        <h2>Tentang SyzenStore</h2>
+        <div class="divider"></div>
+        <p>SyzenStore adalah penyedia Jasa Pasang Plugins, Setup GeyserMc, Pasang Backup, Setup Oraxen, Itemadders, Membuat Custom Skript, Dll . Kami berkomitmen memberikan kualitas terbaik untuk Store Minecraft.</p>
+    </section>
+
+    <section id="produk">
+        <div class="grid-store">
+            <div class="card">
+                <i class="fas fa-server"></i>
+                <h3>Setup Plugin</h3>
+                <p>Setup Plugins Oraxen, Itemadders, Membuat custom skript, Survival, Economy, Dll.</p>
+                <button class="btn-buy" onclick="openModal('SETUP PLUGIN')">Order Jasa</button>
+            </div>
+            <div class="card">
+                <i class="fas fa-file"></i>
+                <h3>Pasang Backup</h3>
+                <p>Jasa Memasang Backup Bagi Kamu Yang Belum Bisa Masang Backup Server Kamu Sendiri.</p>
+                <button class="btn-buy" onclick="openModal('Pasang backup')">Order Jasa</button>
+            </div>
+            <div class="card">
+                <i class="fas fa-cogs"></i>
+                <h3>Setup GyserMc</h3>
+                <p>Konfigurasi plugin GeyserMc.</p>
+                <button class="btn-buy" onclick="openModal('Setup Plugin GeyserMc')">Order Jasa</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Hubungi Kami</h2>
+        <div class="divider"></div>
+        <p>Silahkan Klik Contact Dibawah Ini!!.</p>
+        <div class="contact-icons">
+            <a href="https://www.instagram.com/syzenstoreoffc?igsh=OTRpN28xODVhNjJw" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/6282245432748" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </section>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle">Order Jasa</h2>
+            <form id="jasaform">
+                <input type="text" id="userName" placeholder="Nama Anda" required>
+                <textarea id="detailPesanan" placeholder="Detail permintaan (Contoh: Setup Plugin Economy, Oraxen)" rows="3" required></textarea>
+                <select id="metode" required>
+                    <option value="">Pilih Metode Pembayaran</option>
+                    <option>DANA / GOPAY</option>
+                </select>
+                <button type="submit" class="btn-buy" style="width:100%">ORDDR / KONSULTASI KE WA</button>
+                <button type="button" onclick="closeModal()" style="background:none; border:none; color:gray; width:100%; margin-top:10px; cursor:pointer;">Batal</button>
+            </form>
+        </div>
+    </div>
+<script>
+    // Fungsi Menu Hamburger
+    function toggleMenu() {
+        const menu = document.getElementById('sideMenu');
+        const icon = document.getElementById('menuIcon');
+        menu.classList.toggle('active');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    }
+
+    // Fungsi Modal
+    let selectedService = "";
+    function openModal(service) {
+        selectedService = service;
+        document.getElementById("modalTitle").innerText = "Order " + service;
+        document.getElementById("orderModal").style.display = "block";
+    }
+
+    function closeModal() { 
+        document.getElementById("orderModal").style.display = "none"; 
+    }
+
+    // LOGIKA KIRIM WA - PASTIKAN BAGIAN INI SAMA
+    document.getElementById('jasaform').addEventListener('submit', function(e) {
+        e.preventDefault(); // Mencegah web reload/stuck
+        
+        const nama = document.getElementById('userName').value;
+        const detail = document.getElementById('detailPesanan').value;
+        const pay = document.getElementById('metode').value;
+        
+        // --- PENTING: Ganti nomor di bawah ini ---
+        // Gunakan angka saja, awali dengan 62 (Jangan pakai +, jangan pakai spasi)
+        const waAdmin = "6282245432748"; 
+        
+        const pesan = `Halo SyzenStore, saya ingin jasa Minecraft:%0A%0A` +
+                      `*Jasa*: ${selectedService}%0A` +
+                      `*Nama/IGN*: ${nama}%0A` +
+                      `*Detail*: ${detail}%0A` +
+                      `*Pembayaran*: ${pay}`;
+        
+        const urlWA = `https://api.whatsapp.com/send?phone=${waAdmin}&text=${pesan}`;
+        
+        // Membuka WhatsApp di jendela baru
+        window.open(urlWA, '_blank').focus();
+        
+        // Tutup modal setelah klik
+        closeModal();
+    });
+
+    // Menutup modal jika klik di luar box
+    window.onclick = function(event) {
+        const modal = document.getElementById("orderModal");
+        if (event.target == modal) closeModal();
+    }
+</script>
+
+</body>
+</html>
